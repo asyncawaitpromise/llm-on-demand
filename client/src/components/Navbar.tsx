@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Home, Settings, LogOut, User } from 'react-feather'
+import { MessageSquare, Settings, LogOut, User } from 'react-feather'
 import { useAuthStore } from '../store/authStore.ts'
 
 export default function Navbar() {
@@ -9,15 +9,15 @@ export default function Navbar() {
   return (
     <div className="navbar bg-base-200 px-4">
       <div className="navbar-start">
-        <Link to="/" className="btn btn-ghost text-xl font-bold">MyApp</Link>
+        <Link to="/" className="btn btn-ghost text-xl font-bold font-mono">llm-on-demand</Link>
       </div>
 
       <div className="navbar-end gap-2">
         {isAuthenticated ? (
           <>
-            <Link to="/dashboard" className="btn btn-ghost btn-sm gap-1 hidden sm:flex">
-              <Home size={15} />
-              Dashboard
+            <Link to="/chat" className="btn btn-ghost btn-sm gap-1 hidden sm:flex">
+              <MessageSquare size={15} />
+              Chat
             </Link>
 
             <div className="dropdown dropdown-end">
@@ -45,7 +45,6 @@ export default function Navbar() {
         ) : (
           <>
             <Link to="/signin" className="btn btn-ghost btn-sm">Sign in</Link>
-            <Link to="/signup" className="btn btn-primary btn-sm">Sign up</Link>
           </>
         )}
       </div>

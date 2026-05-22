@@ -41,6 +41,29 @@ db.exec(`
   );
 `);
 
+db.exec(`
+  CREATE TABLE IF NOT EXISTS pod_state (
+    id           TEXT PRIMARY KEY,
+    pod_id       TEXT NOT NULL,
+    endpoint_url TEXT NOT NULL,
+    status       TEXT NOT NULL DEFAULT 'starting',
+    model        TEXT NOT NULL,
+    started_at   TEXT NOT NULL DEFAULT (datetime('now')),
+    stopped_at   TEXT
+  );
+
+  CREATE TABLE IF NOT EXISTS chat_messages (
+    id         TEXT PRIMARY KEY,
+    user_id    TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    role       TEXT NOT NULL CHECK(role IN ('user', 'assistant', 'system')),
+    content    TEXT NOT NULL,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+
+  CREATE INDEX IF NOT EXISTS idx_chat_messages_user
+    ON chat_messages(user_id, created_at);
+`);
+
 // Purge stale OAuth states older than 10 minutes
 db.prepare(`DELETE FROM oauth_state WHERE created_at < datetime('now', '-10 minutes')`).run();
 

@@ -83,13 +83,13 @@ app.use(express.static(path.join(__dirname, 'dist')));
 // --- API routes ---
 import authRouter from './routes/auth.mjs';
 import sseRouter from './routes/sse.mjs';
+import podRouter from './routes/pod.mjs';
+import chatRouter from './routes/chat.mjs';
 
 app.use('/api/auth', authRouter);
 app.use('/api/sse', sseRouter);
-
-// Add your own routes here:
-//   import widgetsRouter from './routes/widgets.mjs';
-//   app.use('/api/widgets', widgetsRouter);
+app.use('/api/pod', podRouter);
+app.use('/api/chat', chatRouter);
 
 app.get('/health', (_req, res) => res.json({ status: 'ok' }));
 

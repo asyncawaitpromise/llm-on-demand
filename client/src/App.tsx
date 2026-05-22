@@ -2,9 +2,9 @@ import { Component, useEffect, type ReactNode } from 'react'
 import type { ErrorInfo } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { useAuthStore } from './store/authStore.ts'
-import { ProtectedRoute, PublicOnlyRoute, OptionalRoute, AdminRoute } from './components/AuthWrapper.tsx'
+import { ProtectedRoute, PublicOnlyRoute, OptionalRoute } from './components/AuthWrapper.tsx'
 import Home from './routes/Home.tsx'
-import Dashboard from './routes/Dashboard.tsx'
+import Chat from './routes/Chat.tsx'
 import SignIn from './routes/SignIn.tsx'
 import SignUp from './routes/SignUp.tsx'
 import Settings from './routes/Settings.tsx'
@@ -60,13 +60,11 @@ const ThemedApp = () => {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<OptionalRoute><Home /></OptionalRoute>} />
-          <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+          <Route path="/chat" element={<ProtectedRoute><Chat /></ProtectedRoute>} />
           <Route path="/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
           <Route path="/signin" element={<PublicOnlyRoute><SignIn /></PublicOnlyRoute>} />
           <Route path="/signup" element={<PublicOnlyRoute><SignUp /></PublicOnlyRoute>} />
           <Route path="/auth/callback" element={<AuthCallback />} />
-          {/* Admin-only route example */}
-          <Route path="/admin" element={<AdminRoute><Dashboard /></AdminRoute>} />
           <Route path="*" element={
             <div className="min-h-screen flex items-center justify-center text-center p-8">
               <div>
